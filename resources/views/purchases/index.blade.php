@@ -467,8 +467,8 @@
                                         Terima Barang
                                     </button>
                                 </template>
-                                <template x-if="selectedPurchase?.status === 'draft' || selectedPurchase?.status === 'confirmed'">
-                                    <button type="submit" name="status" value="cancelled" class="w-full sm:w-auto inline-flex justify-center px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-xl hover:bg-red-700 shadow-sm focus:outline-none" @click.prevent="$dispatch('confirm', { title: 'Batalkan Pembelian', message: 'Yakin ingin membatalkan pembelian ini?', confirmText: 'Batalkan', type: 'danger', onConfirm: () => $el.closest('form').submit() })">
+                                <template x-if="selectedPurchase?.status === 'draft'">
+                                    <button type="button" class="w-full sm:w-auto inline-flex justify-center px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-xl hover:bg-red-700 shadow-sm focus:outline-none" @click="$dispatch('confirm', { title: 'Batalkan Pembelian', message: 'Yakin ingin membatalkan pembelian ini?', confirmText: 'Batalkan', type: 'danger', onConfirm: () => { const form = $el.closest('form'); const input = document.createElement('input'); input.type = 'hidden'; input.name = 'status'; input.value = 'cancelled'; form.appendChild(input); form.submit(); } })">
                                         Batalkan
                                     </button>
                                 </template>

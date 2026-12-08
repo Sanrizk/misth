@@ -165,6 +165,10 @@ class PurchaseController extends Controller
             return redirect()->route('purchases.index');
         }
 
+        if ($newStatus === 'cancelled' && in_array($oldStatus, ['confirmed', 'received'])) {
+            return redirect()->route('purchases.index')->with('error', 'status tidak bisa diubah');
+        }
+
         DB::transaction(function () use ($purchase, $newStatus, $oldStatus) {
             // When status changes to received
             if ($newStatus === 'received' && $oldStatus !== 'received') {
