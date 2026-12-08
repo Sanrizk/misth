@@ -195,12 +195,12 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1" x-text="modalMode === 'create' ? 'Password' : 'Password (Kosongkan jika tidak diubah)'"></label>
-                                <input type="password" name="password" x-model="form.password" :required="modalMode === 'create'" placeholder="Minimal 8 karakter" class="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-green-500 outline-none">
+                                <label class="block text-sm font-medium text-gray-700 mb-1" x-text="modalMode === 'create' ? 'Password' : 'Password (Opsional - Kosongkan jika tidak diubah)'"></label>
+                                <input type="password" name="password" x-model="form.password" :required="modalMode === 'create'" autocomplete="new-password" placeholder="Minimal 8 karakter" class="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-green-500 outline-none">
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">Konfirmasi Password</label>
-                                <input type="password" name="password_confirmation" x-model="form.password_confirmation" :required="modalMode === 'create' || (form.password && form.password.length > 0)" placeholder="Ulangi password" class="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-green-500 outline-none">
+                                <input type="password" name="password_confirmation" x-model="form.password_confirmation" :required="modalMode === 'create'" autocomplete="new-password" placeholder="Ulangi password" class="w-full px-4 py-2 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-green-500 outline-none">
                             </div>
                             <div class="flex justify-end gap-2 mt-6">
                                 <button type="button" @click="closeModal()" class="px-4 py-2 text-sm text-gray-600 bg-gray-100 rounded-xl hover:bg-gray-200 cursor-pointer">Batal</button>
